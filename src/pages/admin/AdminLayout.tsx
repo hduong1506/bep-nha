@@ -152,59 +152,69 @@ export const AdminLayout: React.FC = () => {
       {/* Main Content */}
       <div className="flex flex-1 flex-col min-w-0">
         {/* Top bar (especially for mobile + pending order alert) */}
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAD8C0] bg-white px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-2 md:hidden">
+        <header className="flex flex-col gap-2.5 border-b border-[#EAD8C0] bg-white px-4 py-3 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto md:hidden">
             {ADMIN_NAV.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
+                  `shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold ${
                     isActive ? 'bg-[#38251D] text-[#FFF8EF]' : 'bg-[#FFF8EF] text-[#38251D]'
                   }`
                 }
               >
-                {item.label}
+                {item.to === '/admin/settings' ? 'Cài đặt' : item.label}
               </NavLink>
             ))}
           </div>
 
-          <div className="ml-auto flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setSoundEnabled((v) => !v)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAD8C0] bg-[#FFF8EF] text-[#38251D]"
-              aria-label={soundEnabled ? 'Tắt chuông báo đơn mới' : 'Bật chuông báo đơn mới'}
-              title={soundEnabled ? 'Đang bật chuông báo đơn mới' : 'Đã tắt chuông báo đơn mới'}
+          <div className="flex w-full items-center justify-between gap-2 md:ml-auto md:w-auto md:justify-end">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFF8EF] px-3 py-1.5 text-xs font-semibold text-[#38251D] hover:border-[#A96535] md:hidden"
             >
-              {soundEnabled ? <Volume2 className="h-4 w-4 text-[#A96535]" /> : <VolumeX className="h-4 w-4 text-[#6E5549]" />}
-            </button>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAD8C0] bg-[#FFF8EF] text-[#38251D]"
-              aria-label="Đổi chế độ sáng tối"
-            >
-              {theme === 'dark' ? <Sun className="h-4 w-4 text-[#F5DDAA]" /> : <Moon className="h-4 w-4 text-[#A96535]" />}
-            </button>
-            {pendingCount > 0 && (
-              <Link
-                to="/admin/orders"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F5DDAA] px-3.5 py-1.5 text-xs font-bold text-[#38251D]"
+              <ExternalLink className="h-3.5 w-3.5 text-[#A96535]" />
+              <span>Xem cửa hàng</span>
+            </Link>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSoundEnabled((v) => !v)}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAD8C0] bg-[#FFF8EF] text-[#38251D]"
+                aria-label={soundEnabled ? 'Tắt chuông báo đơn mới' : 'Bật chuông báo đơn mới'}
+                title={soundEnabled ? 'Đang bật chuông báo đơn mới' : 'Đã tắt chuông báo đơn mới'}
               >
-                <Bell className="h-3.5 w-3.5 text-[#A96535]" />
-                <span>{pendingCount} đơn chờ xác nhận</span>
-              </Link>
-            )}
-            <button
-              type="button"
-              onClick={() => void logout()}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] px-3 py-1.5 text-xs font-semibold text-[#38251D] md:hidden"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              <span>Thoát</span>
-            </button>
+                {soundEnabled ? <Volume2 className="h-4 w-4 text-[#A96535]" /> : <VolumeX className="h-4 w-4 text-[#6E5549]" />}
+              </button>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAD8C0] bg-[#FFF8EF] text-[#38251D]"
+                aria-label="Đổi chế độ sáng tối"
+              >
+                {theme === 'dark' ? <Sun className="h-4 w-4 text-[#F5DDAA]" /> : <Moon className="h-4 w-4 text-[#A96535]" />}
+              </button>
+              {pendingCount > 0 && (
+                <Link
+                  to="/admin/orders"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F5DDAA] px-3 py-1.5 text-xs font-bold text-[#38251D]"
+                >
+                  <Bell className="h-3.5 w-3.5 text-[#A96535]" />
+                  <span>{pendingCount} đơn mới</span>
+                </Link>
+              )}
+              <button
+                type="button"
+                onClick={() => void logout()}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] px-3 py-1.5 text-xs font-semibold text-[#38251D] md:hidden"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+                <span>Thoát</span>
+              </button>
+            </div>
           </div>
         </header>
 
