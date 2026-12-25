@@ -93,7 +93,14 @@ export const Footer: React.FC = () => {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#FFF8EF]/15 pt-6 text-xs text-[#FFF8EF]/60 sm:flex-row">
           <p>© {new Date().getFullYear()} {settings.fullName}. Giữ nguyên bản quyền.</p>
-          <p>Một sản phẩm thuộc hệ sinh thái HD-STUDIO</p>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFF8EF]/15 bg-[#141A24] px-3 py-1 text-[#FFF8EF]/90">
+            <img
+              src="/brand/hd-studio-mark.png"
+              alt="HD-STUDIO"
+              className="h-4 w-4 rounded object-cover"
+            />
+            <span>Một sản phẩm thuộc hệ sinh thái <strong>HD-STUDIO</strong></span>
+          </div>
         </div>
       </div>
     </footer>

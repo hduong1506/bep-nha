@@ -417,6 +417,39 @@ export const DownloadCenterPage: React.FC = () => {
         </div>
       )}
 
+      {/* Printable QR Poster Card (HD-STUDIO Ecosystem) */}
+      <div className="mt-10 grid items-center gap-6 rounded-3xl border border-[#EAD8C0] bg-white p-6 sm:p-8 md:grid-cols-12">
+        <div className="md:col-span-7">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#EAD8C0] bg-[#FFF8EF] px-3 py-1 text-[11px] font-semibold text-[#A96535]">
+            <img src="/brand/hd-studio-mark.png" alt="" className="h-4 w-4 rounded object-cover" />
+            <span>Hệ sinh thái HD-STUDIO</span>
+          </span>
+          <h2 className="mt-3 font-display text-2xl font-bold text-[#38251D] sm:text-3xl">
+            Mã QR đặt món tại quán &amp; chia sẻ
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#6E5549]">
+            Tải ảnh poster QR độ phân giải cao (1080×1350px) để in đặt tại quầy BẾP NHÀ hoặc gửi qua Zalo/Facebook cho khách quét xem thực đơn và đặt món ngay.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href="/brand/bepnha-qr-poster.png"
+              download="BEP-NHA-QR-HD-STUDIO.png"
+              className="inline-flex items-center gap-2 rounded-full bg-[#38251D] px-6 py-3 text-xs font-semibold text-[#FFF8EF] transition hover:bg-[#A96535]"
+            >
+              <Download className="h-4 w-4" />
+              <span>Tải ảnh QR chất lượng cao (PNG)</span>
+            </a>
+          </div>
+        </div>
+        <div className="flex justify-center md:col-span-5">
+          <img
+            src="/brand/bepnha-qr-poster.png"
+            alt="Mã QR BẾP NHÀ – Hệ sinh thái HD-STUDIO"
+            className="w-56 rounded-2xl border border-[#EAD8C0] shadow-md sm:w-64"
+          />
+        </div>
+      </div>
+
       {/* Transparency & Security Note */}
       <div className="mt-10 flex items-start gap-3 rounded-2xl border border-[#EAD8C0] bg-white p-5 text-xs text-[#6E5549]">
         <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#A96535]" />

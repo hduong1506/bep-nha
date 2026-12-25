@@ -46,11 +46,50 @@ export const Navbar: React.FC<NavbarProps> = ({ snowEnabled, onToggleSnow }) => 
         </div>
       )}
 
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="relative mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6">
+        {/* Far Top-Left HD-STUDIO Ecosystem Badge (on wide screens) */}
+        <a
+          href="https://github.com/hduong1506"
+          target="_blank"
+          rel="noreferrer"
+          title="Sản phẩm thuộc hệ sinh thái HD-STUDIO"
+          className="fixed top-[42px] left-3 z-50 hidden items-center gap-2 rounded-xl border border-[#EAD8C0]/70 bg-[#141A24] py-1 pr-2.5 pl-1 text-[#FFF8EF] shadow-sm transition hover:scale-[1.03] hover:border-[#F5DDAA] 2xl:inline-flex"
+        >
+          <img
+            src="/brand/hd-studio-mark.png"
+            alt="HD-STUDIO"
+            className="h-7 w-7 rounded-lg object-cover"
+          />
+          <span className="flex flex-col leading-none">
+            <span className="font-sans text-[10px] font-bold tracking-[0.16em] text-white">
+              HD-STUDIO
+            </span>
+            <span className="mt-0.5 text-[8px] font-medium tracking-wider text-sky-300/90 uppercase">
+              Ecosystem
+            </span>
+          </span>
+        </a>
+
         {/* Brand Logo (True Webfont Typography + SVG Emblem) */}
-        <Link to="/" className="focus-visible:rounded-lg" aria-label="BẾP NHÀ Trang chủ">
-          <BrandLogo variant="dark" size="md" showSubtitle />
-        </Link>
+        <div className="flex items-center gap-3">
+          <a
+            href="https://github.com/hduong1506"
+            target="_blank"
+            rel="noreferrer"
+            title="Hệ sinh thái HD-STUDIO"
+            className="hidden items-center gap-1.5 rounded-lg border border-[#EAD8C0]/70 bg-[#141A24] px-2 py-1 text-white transition hover:border-[#A96535] lg:inline-flex 2xl:hidden"
+          >
+            <img
+              src="/brand/hd-studio-mark.png"
+              alt="HD-STUDIO"
+              className="h-5 w-5 rounded object-cover"
+            />
+            <span className="text-[10px] font-bold tracking-wider">HD-STUDIO</span>
+          </a>
+          <Link to="/" className="focus-visible:rounded-lg" aria-label="BẾP NHÀ Trang chủ">
+            <BrandLogo variant="dark" size="md" showSubtitle />
+          </Link>
+        </div>
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-7 md:flex" aria-label="Điều hướng chính">
