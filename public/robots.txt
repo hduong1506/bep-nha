@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://bepnha.vn/sitemap.xml
+Sitemap: https://bep-nha-b81m.onrender.com/sitemap.xml
