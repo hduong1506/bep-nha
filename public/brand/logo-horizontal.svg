@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 112" fill="none" role="img" aria-label="BẾP NHÀ - Tiệm bánh &amp; đồ ăn vặt">
+  <g transform="translate(8, 8)">
+    <rect width="96" height="96" rx="24" fill="#38251D"/>
+    <path d="M48 18C32 18 22 30 22 48V76H74V48C74 30 64 18 48 18Z" fill="#FFF8EF"/>
+    <path d="M30 76V62C30 52.059 38.059 44 48 44C57.941 44 66 52.059 66 62V76H30Z" fill="#A96535"/>
+    <path d="M37 76V65C37 58.925 41.925 54 48 54C54.075 54 59 58.925 59 65V76H37Z" fill="#F5DDAA"/>
+    <path d="M42 38C42 33 45 31 45 27" stroke="#E99A69" stroke-width="3" stroke-linecap="round"/>
+    <path d="M48 36C48 30 51 28 51 23" stroke="#A96535" stroke-width="3" stroke-linecap="round"/>
+    <path d="M54 38C54 33 57 31 57 27" stroke="#E99A69" stroke-width="3" stroke-linecap="round"/>
+    <rect x="18" y="74" width="60" height="5" rx="2.5" fill="#F5DDAA"/>
+  </g>
+  <text x="124" y="60" font-family="'Times New Roman', serif" font-size="44" font-weight="700" fill="#38251D">BẾP NHÀ</text>
+  <text x="126" y="88" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="1.8" fill="#A96535">TIỆM BÁNH &amp; ĐỒ ĂN VẶT</text>
+</svg>

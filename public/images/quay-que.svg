@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none" role="img" aria-label="Quẩy que - BẾP NHÀ">
+  <rect width="800" height="800" fill="#FFF8EF"/>
+  <rect x="36" y="36" width="728" height="728" rx="32" stroke="#F5DDAA" stroke-width="3"/>
+  <!-- Ceramic Cup -->
+  <path d="M294 378L318 530C321 544 358 552 400 552C442 552 479 544 482 530L506 378H294Z" fill="#38251D"/>
+  <!-- Crispy Quẩy Que Sticks -->
+  <rect x="332" y="236" width="22" height="176" rx="11" transform="rotate(-12 332 236)" fill="#D98B41"/>
+  <rect x="366" y="218" width="22" height="190" rx="11" transform="rotate(-5 366 218)" fill="#E9A358"/>
+  <rect x="400" y="212" width="22" height="196" rx="11" fill="#C97B35"/>
+  <rect x="434" y="220" width="22" height="188" rx="11" transform="rotate(6 434 220)" fill="#F1B36B"/>
+  <rect x="464" y="238" width="22" height="174" rx="11" transform="rotate(14 464 238)" fill="#B86B2D"/>
+  <ellipse cx="400" cy="378" rx="106" ry="22" fill="#F5DDAA"/>
+  <!-- Caption -->
+  <text x="400" y="622" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="36" font-weight="600" fill="#38251D">Quẩy que</text>
+  <text x="400" y="662" text-anchor="middle" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="16" letter-spacing="3" fill="#A96535">BẾP NHÀ • MINH HỌA MÓN ĂN</text>
+</svg>

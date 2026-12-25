@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none" role="img" aria-label="Bánh sầu riêng - BẾP NHÀ">
+  <rect width="800" height="800" fill="#FFF8EF"/>
+  <rect x="36" y="36" width="728" height="728" rx="32" stroke="#F5DDAA" stroke-width="3"/>
+  <!-- Ceramic Plate -->
+  <ellipse cx="400" cy="472" rx="220" ry="66" fill="#F5DDAA" fill-opacity="0.55"/>
+  <ellipse cx="400" cy="460" rx="194" ry="52" fill="#FFFFFF" stroke="#E99A69" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Durian Crepe Pillows -->
+  <rect x="278" y="366" width="150" height="86" rx="40" fill="#F2C96B" stroke="#D9A742" stroke-width="3"/>
+  <rect x="292" y="378" width="122" height="58" rx="28" fill="#FCE29C" fill-opacity="0.7"/>
+  <rect x="372" y="390" width="156" height="88" rx="42" fill="#EBB94E" stroke="#C9922E" stroke-width="3"/>
+  <rect x="386" y="402" width="126" height="58" rx="28" fill="#F9DC8A" fill-opacity="0.75"/>
+  <!-- Soft cream accent -->
+  <circle cx="400" cy="340" r="10" fill="#E99A69" fill-opacity="0.6"/>
+  <path d="M380 340H350M450 340H420" stroke="#A96535" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.5"/>
+  <!-- Caption -->
+  <text x="400" y="612" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="36" font-weight="600" fill="#38251D">Bánh sầu riêng</text>
+  <text x="400" y="652" text-anchor="middle" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="16" letter-spacing="3" fill="#A96535">BẾP NHÀ • LIÊN HỆ HỎI GIÁ</text>
+</svg>

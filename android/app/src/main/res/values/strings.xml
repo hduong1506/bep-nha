@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BẾP NHÀ</string>
+    <string name="title_activity_main">BẾP NHÀ</string>
+    <string name="package_name">vn.bepnha.app</string>
+    <string name="custom_url_scheme">vn.bepnha.app</string>
+</resources>

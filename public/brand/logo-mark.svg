@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="BẾP NHÀ Icon">
+  <rect width="256" height="256" rx="60" fill="#38251D"/>
+  <rect x="12" y="12" width="232" height="232" rx="50" stroke="#A96535" stroke-width="4" stroke-opacity="0.6"/>
+  <path d="M128 42C82 42 54 76 54 124V202H202V124C202 76 174 42 128 42Z" fill="#FFF8EF"/>
+  <path d="M76 202V162C76 133.281 99.281 110 128 110C156.719 110 180 133.281 180 162V202H76Z" fill="#A96535"/>
+  <path d="M96 202V172C96 154.327 110.327 140 128 140C145.673 140 160 154.327 160 172V202H96Z" fill="#F5DDAA"/>
+  <path d="M110 96C110 83 118 79 118 68" stroke="#E99A69" stroke-width="7" stroke-linecap="round"/>
+  <path d="M128 90C128 75 136 70 136 56" stroke="#A96535" stroke-width="7" stroke-linecap="round"/>
+  <path d="M146 96C146 83 154 79 154 68" stroke="#E99A69" stroke-width="7" stroke-linecap="round"/>
+  <rect x="44" y="196" width="168" height="14" rx="7" fill="#F5DDAA"/>
+</svg>

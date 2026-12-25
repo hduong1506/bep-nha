@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none" role="img" aria-label="Quẩy đùi gà - BẾP NHÀ">
+  <rect width="800" height="800" fill="#FFF8EF"/>
+  <rect x="36" y="36" width="728" height="728" rx="32" stroke="#F5DDAA" stroke-width="3"/>
+  <!-- Stoneware Bowl -->
+  <path d="M236 418C236 502 310 538 400 538C490 538 564 502 564 418H236Z" fill="#38251D"/>
+  <ellipse cx="400" cy="418" rx="164" ry="38" fill="#F5DDAA"/>
+  <!-- Crunchy Drumstick-shaped Quẩy Đùi Gà pieces -->
+  <g transform="rotate(-18 350 370)">
+    <rect x="296" y="346" width="110" height="44" rx="22" fill="#D4843E"/>
+    <circle cx="386" cy="368" r="28" fill="#E69D53"/>
+  </g>
+  <g transform="rotate(14 452 372)">
+    <rect x="394" y="348" width="110" height="44" rx="22" fill="#B96B2C"/>
+    <circle cx="414" cy="370" r="28" fill="#D98B41"/>
+  </g>
+  <g transform="rotate(-4 400 342)">
+    <rect x="342" y="320" width="114" height="46" rx="23" fill="#E09448"/>
+    <circle cx="436" cy="343" r="30" fill="#F1B36B"/>
+  </g>
+  <!-- Caption -->
+  <text x="400" y="618" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="36" font-weight="600" fill="#38251D">Quẩy đùi gà</text>
+  <text x="400" y="658" text-anchor="middle" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="16" letter-spacing="3" fill="#A96535">BẾP NHÀ • MINH HỌA MÓN ĂN</text>
+</svg>

@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-cream: #FFF8EF;
+  --color-butter: #F5DDAA;
+  --color-caramel: #A96535;
+  --color-cocoa: #38251D;
+  --color-peach: #E99A69;
+  --color-ink-muted: #6E5549;
+  --color-border-warm: #EAD8C0;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-cocoa);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #1A120E;
+    color: #F7EDE2;
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-caramel);
+    outline-offset: 2px;
+  }
+}
+
+/* Warm Dark Mode harmonious surface & text mapping */
+html.dark body {
+  background-color: #1A120E !important;
+  color: #F7EDE2 !important;
+}
+html.dark .bg-\[\#FFF8EF\],
+html.dark .bg-\[\#FFF8EF\]\/95,
+html.dark .bg-\[\#FFF8EF\]\/60 {
+  background-color: #1A120E !important;
+}
+html.dark .bg-white,
+html.dark .bg-white\/70 {
+  background-color: #261B15 !important;
+}
+html.dark .border-\[\#EAD8C0\],
+html.dark .border-\[\#EAD8C0\]\/80,
+html.dark .border-\[\#EAD8C0\]\/70,
+html.dark .divide-\[\#EAD8C0\] > :not(:last-child),
+html.dark .divide-\[\#EAD8C0\]\/70 > :not(:last-child) {
+  border-color: #3E2D24 !important;
+}
+html.dark .text-\[\#38251D\],
+html.dark .text-\[\#38251D\]\/80 {
+  color: #F7EDE2 !important;
+}
+html.dark .text-\[\#6E5549\],
+html.dark .text-\[\#6E5549\]\/70 {
+  color: #C7B2A3 !important;
+}
+html.dark .text-\[\#A96535\] {
+  color: #E99A69 !important;
+}
+html.dark .bg-\[\#38251D\] {
+  background-color: #E99A69 !important;
+  color: #1A120E !important;
+}
+html.dark .bg-\[\#38251D\] .text-\[\#FFF8EF\],
+html.dark .bg-\[\#38251D\].text-\[\#FFF8EF\] {
+  color: #1A120E !important;
+}
+/* Preserve true dark cocoa on footer, dark story banner, and admin sidebar */
+html.dark footer.bg-\[\#38251D\],
+html.dark aside.bg-\[\#38251D\],
+html.dark .keep-dark-cocoa {
+  background-color: #140D0A !important;
+  color: #FFF8EF !important;
+}
+html.dark footer.bg-\[\#38251D\] .text-\[\#FFF8EF\],
+html.dark aside.bg-\[\#38251D\] .text-\[\#FFF8EF\],
+html.dark .keep-dark-cocoa .text-\[\#FFF8EF\] {
+  color: #FFF8EF !important;
+}
+html.dark input,
+html.dark textarea,
+html.dark select {
+  background-color: #1E1510 !important;
+  color: #F7EDE2 !important;
+  border-color: #463329 !important;
+}
+
+/* Safe area helpers for iOS PWA / Capacitor */
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hide scrollbar for horizontal mobile category chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Delicate Christmas Snowflakes */
+@keyframes bepnha-snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-12px, 110vh, 0) rotate(360deg);
+  }
+}
+
+.bepnha-snowflake {
+  position: absolute;
+  top: -14px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(233, 154, 105, 0.72) 100%);
+  box-shadow: 0 0 8px rgba(233, 154, 105, 0.4);
+  animation-name: bepnha-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.bepnha-snowflake-crystal {
+  position: absolute;
+  top: -18px;
+  animation-name: bepnha-snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes bepnha-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.bepnha-sway {
+  animation: bepnha-sway 4.2s ease-in-out infinite;
+}
+
+@keyframes bepnha-twinkle {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.bepnha-twinkle {
+  animation: bepnha-twinkle 2.4s ease-in-out infinite;
+}
+
+/* Subtle warm ambient framing for wide screens */
+@media (min-width: 1440px) {
+  body {
+    background-image:
+      radial-gradient(circle at 4% 25%, rgba(245, 221, 170, 0.24), transparent 22%),
+      radial-gradient(circle at 96% 65%, rgba(233, 154, 105, 0.16), transparent 24%);
+    background-attachment: fixed;
+  }
+  html.dark body {
+    background-image:
+      radial-gradient(circle at 4% 25%, rgba(233, 154, 105, 0.08), transparent 22%),
+      radial-gradient(circle at 96% 65%, rgba(245, 221, 170, 0.06), transparent 24%);
+  }
+}
+
+/* Custom subtle warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8EF;
+}
+html.dark ::-webkit-scrollbar-track {
+  background: #1A120E;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8BF9E;
+  border-radius: 999px;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #4E392E;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A96535;
+}
