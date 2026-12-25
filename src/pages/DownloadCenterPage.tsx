@@ -417,6 +417,37 @@ export const DownloadCenterPage: React.FC = () => {
         </div>
       )}
 
+      {/* Dedicated Transparent iOS Web Clip Profile (.mobileconfig) — Separate from iOS App */}
+      <div className="mt-10 rounded-3xl border border-[#EAD8C0] bg-white p-6 sm:p-8">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-2xl">
+            <span className="inline-block rounded-full bg-[#F5DDAA]/60 px-3 py-1 text-[11px] font-semibold text-[#38251D]">
+              Tùy chọn bổ sung cho iPhone / iPad
+            </span>
+            <h2 className="mt-2.5 font-display text-2xl font-bold text-[#38251D]">
+              Hồ sơ lối tắt nhanh iOS (Web Clip <code>.mobileconfig</code>)
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-[#6E5549] sm:text-sm">
+              Đây là hồ sơ lối tắt <strong>Web Clip độc lập</strong> (không phải tệp cài đặt ứng dụng IPA). Hồ sơ chỉ thêm biểu tượng mở nhanh website <strong>BẾP NHÀ</strong> vào màn hình chính iPhone/iPad, <strong>không cài chứng chỉ, không cài VPN và không thay đổi cài đặt bảo mật</strong>.
+            </p>
+            <ol className="mt-3 list-decimal space-y-1 pl-4 text-xs text-[#6E5549]">
+              <li>Mở trang này bằng <strong>Safari</strong> trên iPhone/iPad và bấm nút tải hồ sơ bên cạnh → chọn <strong>Cho phép</strong>.</li>
+              <li>Vào <strong>Cài đặt (Settings) → Đã tải về hồ sơ (Profile Downloaded)</strong> → bấm <strong>Cài đặt (Install)</strong>.</li>
+            </ol>
+          </div>
+          <div className="shrink-0">
+            <a
+              href="/downloads/bep-nha-webclip.mobileconfig"
+              download="BEP-NHA-WebClip.mobileconfig"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#38251D] bg-[#FFF8EF] px-6 py-3 text-xs font-semibold text-[#38251D] transition hover:bg-[#38251D] hover:text-[#FFF8EF] md:w-auto"
+            >
+              <Download className="h-4 w-4" />
+              <span>Tải Web Clip (.mobileconfig)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       {/* Printable QR Poster Card (HD-STUDIO Ecosystem) */}
       <div className="mt-10 grid items-center gap-6 rounded-3xl border border-[#EAD8C0] bg-white p-6 sm:p-8 md:grid-cols-12">
         <div className="md:col-span-7">
