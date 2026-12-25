@@ -190,11 +190,15 @@ export const DEFAULT_PRODUCTS: Product[] = [
 export const DEFAULT_RELEASES: AppReleasesConfig = {
   android: {
     platform: 'android',
-    status: 'preparing',
-    version: '1.0.0',
+    status: 'published',
+    version: '1.0.0-debug',
+    fileSize: '8.46 MB',
+    releaseDate: '2026-12-25',
+    downloadUrl: 'https://github.com/hduong1506/bep-nha/releases/download/v1.0.0/BepNha-v1.0.0-debug.apk',
+    sha256: '0db153c4e51adc49040b412f08445de69f826e5d52dc029d8e8edc24f3da42c0',
     minOsVersion: 'Android 8.0 (API 26) trở lên',
-    signatureInfo: 'Đang chờ ký bản phát hành (Release Keystore)',
-    notes: 'Dự án Capacitor Android (vn.bepnha.app) đã sẵn sàng build APK/AAB. Bản APK tải trực tiếp sẽ hiển thị khi tệp đã ký được tải lên Firebase Storage.'
+    signatureInfo: 'Bản APK Debug kiểm thử (GitHub Actions — chưa ký Release Keystore)',
+    notes: 'Tệp APK thực tế được biên dịch từ dự án Capacitor Android (vn.bepnha.app) và xác minh SHA-256.'
   },
   ios: {
     platform: 'ios',

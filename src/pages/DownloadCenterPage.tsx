@@ -271,6 +271,14 @@ export const DownloadCenterPage: React.FC = () => {
               <Smartphone className="h-4 w-4" />
               <span>Hướng dẫn cài PWA trên iOS</span>
             </button>
+            <a
+              href="/downloads/bep-nha-webclip.mobileconfig"
+              download="BEP-NHA-WebClip.mobileconfig"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#EAD8C0] bg-[#FFF8EF] px-5 py-2.5 text-xs font-semibold text-[#38251D] transition hover:border-[#A96535]"
+            >
+              <Download className="h-3.5 w-3.5 text-[#A96535]" />
+              <span>Tải lối tắt Web Clip (.mobileconfig)</span>
+            </a>
             {iosStoreReady && releases.ios.storeUrl && (
               <a
                 href={releases.ios.storeUrl}

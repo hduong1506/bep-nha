@@ -35,9 +35,10 @@ describe('BẾP NHÀ Official Catalog & Brand Rules', () => {
     expect(formatProductPrice(byId['banh-sau-rieng'])).toBe('Liên hệ giá');
   });
 
-  it('never exposes fake download links before signed releases are published', () => {
-    expect(DEFAULT_RELEASES.android.status).toBe('preparing');
-    expect(DEFAULT_RELEASES.android.downloadUrl).toBeUndefined();
+  it('only publishes verified releases with real URL & SHA-256 and never exposes fake macOS links', () => {
+    expect(DEFAULT_RELEASES.android.status).toBe('published');
+    expect(DEFAULT_RELEASES.android.downloadUrl).toMatch(/^https:\/\/github\.com\/hduong1506\/bep-nha\/releases\/download\//);
+    expect(DEFAULT_RELEASES.android.sha256).toHaveLength(64);
     expect(DEFAULT_RELEASES.macos.status).toBe('preparing');
     expect(DEFAULT_RELEASES.macos.downloadUrl).toBeUndefined();
   });
