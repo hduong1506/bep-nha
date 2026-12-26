@@ -152,7 +152,7 @@ export const AdminLayout: React.FC = () => {
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top bar (respects iPhone Dynamic Island / safe-area-inset-top) */}
-        <header className="sticky top-0 z-30 border-b border-[#EAD8C0] bg-white/95 backdrop-blur-md pt-safe">
+        <header className="sticky top-0 z-30 border-b border-[#EAD8C0] bg-white pt-safe dark:border-[#3E2D24] dark:bg-[#261B15]">
           <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-6">
             <Link
               to="/"
@@ -192,7 +192,7 @@ export const AdminLayout: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void logout()}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] px-3 py-1.5 text-xs font-semibold text-[#38251D] md:hidden"
+                className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 dark:border-rose-800/60 dark:bg-rose-950/70 dark:text-rose-200 md:hidden"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Thoát</span>

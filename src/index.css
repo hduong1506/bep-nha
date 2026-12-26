@@ -60,6 +60,7 @@ html.dark .bg-\[\#FFF8EF\]\/40 {
   background-color: #1A120E !important;
 }
 html.dark .bg-white,
+html.dark .bg-white\/95,
 html.dark .bg-white\/70,
 html.dark .bg-white\/50 {
   background-color: #261B15 !important;
