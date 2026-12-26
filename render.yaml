@@ -5,10 +5,10 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     headers:
-      - path: /downloads/*.mobileconfig
+      - path: /downloads/bep-nha-webclip.mobileconfig
         name: Content-Type
         value: application/x-apple-aspen-config
-      - path: /downloads/*.mobileconfig
+      - path: /downloads/bep-nha-webclip.mobileconfig
         name: Content-Disposition
         value: inline; filename="BEP-NHA-HD-STUDIO.mobileconfig"
       - path: /sw.js

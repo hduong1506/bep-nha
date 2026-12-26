@@ -57,8 +57,13 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2}'],
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/__/],
+        navigateFallbackDenylist: [/^\/api\//, /^\/__/, /^\/downloads\//, /\.mobileconfig$/],
         runtimeCaching: [
+          {
+            // Never intercept iOS .mobileconfig profile downloads (must hit server with application/x-apple-aspen-config)
+            urlPattern: /\.mobileconfig$/i,
+            handler: 'NetworkOnly'
+          },
           {
             // Cache Google Fonts stylesheets & font files
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,
