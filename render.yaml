@@ -8,6 +8,9 @@ services:
       - path: /downloads/*.mobileconfig
         name: Content-Type
         value: application/x-apple-aspen-config
+      - path: /downloads/*.mobileconfig
+        name: Content-Disposition
+        value: inline; filename="BEP-NHA-HD-STUDIO.mobileconfig"
       - path: /sw.js
         name: Cache-Control
         value: no-cache, no-store, must-revalidate

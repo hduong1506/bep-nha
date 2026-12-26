@@ -273,7 +273,6 @@ export const DownloadCenterPage: React.FC = () => {
             </button>
             <a
               href="/downloads/bep-nha-webclip.mobileconfig"
-              download="BEP-NHA-WebClip.mobileconfig"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#EAD8C0] bg-[#FFF8EF] px-5 py-2.5 text-xs font-semibold text-[#38251D] transition hover:border-[#A96535]"
             >
               <Download className="h-3.5 w-3.5 text-[#A96535]" />
@@ -446,7 +445,6 @@ export const DownloadCenterPage: React.FC = () => {
           <div className="shrink-0">
             <a
               href="/downloads/bep-nha-webclip.mobileconfig"
-              download="BEP-NHA-WebClip.mobileconfig"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#38251D] bg-[#FFF8EF] px-6 py-3 text-xs font-semibold text-[#38251D] transition hover:bg-[#38251D] hover:text-[#FFF8EF] md:w-auto"
             >
               <Download className="h-4 w-4" />

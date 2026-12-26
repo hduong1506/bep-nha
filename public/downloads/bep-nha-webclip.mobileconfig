@@ -34,13 +34,13 @@
     </dict>
   </array>
   <key>PayloadDescription</key>
-  <string>Hồ sơ lối tắt Web Clip chính thức của BẾP NHÀ (Hệ sinh thái HD-STUDIO). Chỉ tạo biểu tượng mở nhanh website trên màn hình chính iPhone/iPad, không cài đặt chứng chỉ, VPN hay thay đổi cài đặt bảo mật.</string>
+  <string>Cài đặt lối tắt BẾP NHÀ – Tiệm bánh &amp; đồ ăn vặt (HD-STUDIO) lên màn hình chính iPhone / iPad. Chỉ chứa Web Clip, không cài chứng chỉ hay VPN.</string>
   <key>PayloadDisplayName</key>
-  <string>BẾP NHÀ – Lối tắt màn hình chính</string>
+  <string>BẾP NHÀ — HD-STUDIO</string>
   <key>PayloadIdentifier</key>
   <string>vn.bepnha.webclip.profile</string>
   <key>PayloadOrganization</key>
-  <string>BẾP NHÀ (HD-STUDIO)</string>
+  <string>HD-STUDIO</string>
   <key>PayloadRemovalDisallowed</key>
   <false/>
   <key>PayloadType</key>
