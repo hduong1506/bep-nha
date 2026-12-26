@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, Minus, Phone, Plus, ShoppingBag } from 'lucide-react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Check, Minus, Phone, Plus, ShoppingBag, Zap } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { useCart } from '@/context/CartContext';
 import { formatProductPrice, formatVND } from '@/lib/format';
@@ -10,6 +10,7 @@ export const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const { products, categories, settings } = useStore();
   const { addItem } = useCart();
+  const navigate = useNavigate();
 
   const product = products.find((p) => p.slug === slug || p.id === slug);
   const hasVariants = Boolean(product?.variants && product.variants.length > 0);
@@ -53,9 +54,15 @@ export const ProductDetailPage: React.FC = () => {
 
   const handleAdd = () => {
     if (!product.isAvailable || product.isContactForPrice) return;
-    addItem(product.id, selectedVariant?.id, quantity);
+    addItem(product.id, selectedVariant?.id, quantity, true);
     setAdded(true);
     setTimeout(() => setAdded(false), 1500);
+  };
+
+  const handleOrderNow = () => {
+    if (!product.isAvailable || product.isContactForPrice) return;
+    addItem(product.id, selectedVariant?.id, quantity, false);
+    navigate('/checkout');
   };
 
   return (
@@ -161,25 +168,39 @@ export const ProductDetailPage: React.FC = () => {
                 type="button"
                 disabled={!product.isAvailable}
                 onClick={handleAdd}
-                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition ${
+                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full border px-5 py-3.5 text-sm font-semibold transition ${
                   !product.isAvailable
-                    ? 'cursor-not-allowed bg-[#EAD8C0] text-[#6E5549]'
+                    ? 'cursor-not-allowed border-[#EAD8C0] bg-[#EAD8C0]/50 text-[#6E5549]'
                     : added
-                      ? 'bg-emerald-700 text-white'
-                      : 'bg-[#38251D] text-[#FFF8EF] hover:bg-[#A96535]'
+                      ? 'border-emerald-700 bg-emerald-700 text-white'
+                      : 'border-[#38251D] bg-[#FFF8EF] text-[#38251D] hover:bg-[#F5DDAA]/60'
                 }`}
               >
                 {added ? (
                   <>
                     <Check className="h-4 w-4" />
-                    <span>Đã thêm vào giỏ</span>
+                    <span>Đã thêm</span>
                   </>
                 ) : (
                   <>
                     <ShoppingBag className="h-4 w-4" />
-                    <span>Thêm vào giỏ hàng</span>
+                    <span>Thêm vào giỏ</span>
                   </>
                 )}
+              </button>
+
+              <button
+                type="button"
+                disabled={!product.isAvailable}
+                onClick={handleOrderNow}
+                className={`inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold transition ${
+                  !product.isAvailable
+                    ? 'cursor-not-allowed bg-[#EAD8C0] text-[#6E5549]'
+                    : 'bg-[#38251D] text-[#FFF8EF] hover:bg-[#A96535]'
+                }`}
+              >
+                <Zap className="h-4 w-4 text-[#F5DDAA]" />
+                <span>Đặt ngay</span>
               </button>
             </div>
           )}

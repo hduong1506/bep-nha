@@ -11,6 +11,7 @@ import { MobileBottomNav } from '@/components/layout/MobileBottomNav';
 import { CartDrawer } from '@/components/cart/CartDrawer';
 import { PwaStatusBar } from '@/components/pwa/PwaStatusBar';
 import { ChristmasDecor } from '@/components/seasonal/ChristmasDecor';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { HomePage } from '@/pages/HomePage';
 import { MenuPage } from '@/pages/MenuPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
@@ -69,7 +70,8 @@ const NativeBridgeMount: React.FC = () => {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
       <ThemeProvider>
         <AuthProvider>
           <StoreProvider>
@@ -118,6 +120,7 @@ export function App() {
         </AuthProvider>
       </ThemeProvider>
     </MotionConfig>
+    </ErrorBoundary>
   );
 }
 

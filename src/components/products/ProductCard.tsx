@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check, Phone, Plus } from 'lucide-react';
+import { Check, Phone, Plus, Zap } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import { useStore } from '@/context/StoreContext';
 import { formatProductPrice, formatVND } from '@/lib/format';
@@ -14,6 +14,7 @@ interface ProductCardProps {
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const { addItem } = useCart();
   const { settings } = useStore();
+  const navigate = useNavigate();
   const hasVariants = product.variants && product.variants.length > 0;
   const [selectedVariantId, setSelectedVariantId] = useState<string | undefined>(
     hasVariants ? product.variants[0].id : undefined
@@ -32,9 +33,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   const handleAdd = () => {
     if (!product.isAvailable || product.isContactForPrice) return;
-    addItem(product.id, selectedVariant?.id, 1);
+    addItem(product.id, selectedVariant?.id, 1, true);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1200);
+  };
+
+  const handleOrderNow = () => {
+    if (!product.isAvailable || product.isContactForPrice) return;
+    addItem(product.id, selectedVariant?.id, 1, false);
+    navigate('/checkout');
   };
 
   return (
@@ -107,46 +114,62 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </div>
         )}
 
-        {/* Footer price & action */}
-        <div className="mt-auto flex flex-col gap-2 pt-3 sm:flex-row sm:items-center sm:justify-between sm:pt-4">
-          <div>
-            <span className="hidden text-[11px] text-[#6E5549] sm:block">Giá bán</span>
+        {/* Footer price & actions */}
+        <div className="mt-auto space-y-2.5 pt-3 sm:pt-4">
+          <div className="flex items-baseline justify-between gap-2">
+            <span className="hidden text-[11px] text-[#6E5549] sm:inline">Giá bán</span>
             <span className="font-sans text-sm font-bold text-[#A96535] sm:text-base">{displayPrice}</span>
           </div>
 
           {product.isContactForPrice ? (
             <a
               href={`tel:${settings.phone}`}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#A96535] bg-[#FFF8EF] px-3 py-2 text-xs font-semibold text-[#A96535] transition hover:bg-[#A96535] hover:text-white"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-[#A96535] bg-[#FFF8EF] px-3 py-2 text-xs font-semibold text-[#A96535] transition hover:bg-[#A96535] hover:text-white"
             >
               <Phone className="h-3.5 w-3.5" />
-              <span>Liên hệ</span>
+              <span>Liên hệ hỏi giá</span>
             </a>
           ) : (
-            <button
-              type="button"
-              disabled={!product.isAvailable}
-              onClick={handleAdd}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition active:scale-95 sm:px-3.5 ${
-                !product.isAvailable
-                  ? 'cursor-not-allowed bg-[#EAD8C0]/60 text-[#6E5549]'
-                  : justAdded
-                    ? 'bg-emerald-700 text-white'
+            <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <button
+                type="button"
+                disabled={!product.isAvailable}
+                onClick={handleAdd}
+                className={`inline-flex items-center justify-center gap-1 rounded-full border px-2 py-2 text-[11px] font-semibold transition active:scale-95 sm:px-3 sm:text-xs ${
+                  !product.isAvailable
+                    ? 'cursor-not-allowed border-[#EAD8C0] bg-[#EAD8C0]/40 text-[#6E5549]'
+                    : justAdded
+                      ? 'border-emerald-700 bg-emerald-700 text-white'
+                      : 'border-[#38251D] bg-[#FFF8EF] text-[#38251D] hover:bg-[#F5DDAA]/60'
+                }`}
+              >
+                {justAdded ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 shrink-0" />
+                    <span>Đã thêm</span>
+                  </>
+                ) : (
+                  <>
+                    <Plus className="h-3.5 w-3.5 shrink-0" />
+                    <span>Giỏ hàng</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                disabled={!product.isAvailable}
+                onClick={handleOrderNow}
+                className={`inline-flex items-center justify-center gap-1 rounded-full px-2 py-2 text-[11px] font-semibold transition active:scale-95 sm:px-3 sm:text-xs ${
+                  !product.isAvailable
+                    ? 'cursor-not-allowed bg-[#EAD8C0]/60 text-[#6E5549]'
                     : 'bg-[#38251D] text-[#FFF8EF] hover:bg-[#A96535]'
-              }`}
-            >
-              {justAdded ? (
-                <>
-                  <Check className="h-3.5 w-3.5" />
-                  <span>Đã thêm</span>
-                </>
-              ) : (
-                <>
-                  <Plus className="h-3.5 w-3.5" />
-                  <span>Thêm món</span>
-                </>
-              )}
-            </button>
+                }`}
+              >
+                <Zap className="h-3.5 w-3.5 shrink-0 text-[#F5DDAA]" />
+                <span>Đặt ngay</span>
+              </button>
+            </div>
           )}
         </div>
       </div>
