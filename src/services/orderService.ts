@@ -1,6 +1,16 @@
-import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
+import {
+  collection,
+  doc,
+  getDoc,
+  onSnapshot,
+  query,
+  setDoc,
+  updateDoc,
+  where,
+  type Unsubscribe
+} from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
-import { db, functions, isFirebaseConfigured } from '@/lib/firebase';
+import { auth, db, functions, isFirebaseConfigured } from '@/lib/firebase';
 import { DEFAULT_PRODUCTS } from '@/data/catalog';
 import { isValidVietnamesePhone, normalizePhone } from '@/lib/format';
 import type { CartItem, DeliveryMethod, Order, OrderItemSnapshot, OrderMessage, Product } from '@/types';
@@ -131,6 +141,7 @@ export async function submitOrder(input: CreateOrderInput): Promise<Order> {
 
   const orderData = {
     orderCode,
+    userId: auth?.currentUser?.uid ?? null,
     customerName: input.customerName.trim(),
     phone: input.phone.trim(),
     phoneNormalized,
@@ -253,4 +264,33 @@ export async function sendCustomerOrderMessage(
   });
 
   return newMessage;
+}
+
+/**
+ * Realtime subscription to all orders belonging to the currently signed-in user (Shopee-style "My Orders").
+ * Uses single-field `where('userId', '==', uid)` so no composite Firestore index is required.
+ */
+export function subscribeMyOrders(
+  uid: string,
+  onUpdate: (orders: Order[]) => void,
+  onError?: (err: Error) => void
+): Unsubscribe {
+  if (!isFirebaseConfigured || !db) {
+    onUpdate([]);
+    return () => {};
+  }
+
+  const q = query(collection(db, 'orders'), where('userId', '==', uid));
+  return onSnapshot(
+    q,
+    (snap) => {
+      const list = snap.docs
+        .map((d) => ({ id: d.id, ...(d.data() as Omit<Order, 'id'>) }))
+        .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      onUpdate(list);
+    },
+    (err) => {
+      if (onError) onError(err);
+    }
+  );
 }

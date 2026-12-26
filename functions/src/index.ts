@@ -218,6 +218,7 @@ export const createOrder = onCall({ region: REGION, cors: true }, async (request
 
   const orderDoc = {
     orderCode,
+    userId: request.auth?.uid ?? null,
     customerName,
     phone: rawPhone,
     phoneNormalized,

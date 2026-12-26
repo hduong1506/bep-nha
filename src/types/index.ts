@@ -81,6 +81,7 @@ export interface OrderMessage {
 export interface Order {
   id: string;
   orderCode: string;
+  userId?: string | null;
   customerName: string;
   phone: string;
   address: string;

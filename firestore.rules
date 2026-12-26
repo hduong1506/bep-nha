@@ -45,8 +45,10 @@ service cloud.firestore {
     // - Customer creation strictly validates schema and forces initial status == 'pending'.
     // - Status changes & shop replies are admin-only (customer may only append to `messages`).
     match /orders/{orderId} {
-      allow list: if isAdmin();
-      allow get: if isAdmin() || orderId == (resource.data.orderCode + '_' + resource.data.phoneNormalized);
+      allow list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow get: if isAdmin()
+        || (isSignedIn() && resource.data.userId == request.auth.uid)
+        || orderId == (resource.data.orderCode + '_' + resource.data.phoneNormalized);
 
       allow create: if request.resource.data.status == 'pending'
         && request.resource.data.orderCode is string
@@ -54,6 +56,9 @@ service cloud.firestore {
         && request.resource.data.phoneNormalized is string
         && request.resource.data.phoneNormalized.matches('^0[0-9]{9,10}$')
         && orderId == (request.resource.data.orderCode + '_' + request.resource.data.phoneNormalized)
+        && (!('userId' in request.resource.data)
+            || request.resource.data.userId == null
+            || (isSignedIn() && request.resource.data.userId == request.auth.uid))
         && request.resource.data.customerName is string
         && request.resource.data.customerName.size() >= 2
         && request.resource.data.customerName.size() <= 100
@@ -64,7 +69,10 @@ service cloud.firestore {
         && request.resource.data.total > 0;
 
       allow update: if isAdmin() || (
-        orderId == (resource.data.orderCode + '_' + resource.data.phoneNormalized)
+        (
+          (isSignedIn() && resource.data.userId == request.auth.uid) ||
+          orderId == (resource.data.orderCode + '_' + resource.data.phoneNormalized)
+        )
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['messages', 'updatedAt'])
         && request.resource.data.messages is list
         && request.resource.data.messages.size() <= 40
