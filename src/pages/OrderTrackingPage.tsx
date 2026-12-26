@@ -141,7 +141,7 @@ const OrderDetailCard: React.FC<OrderDetailCardProps> = ({
 
       {/* Expanded Full Tracker + 2-Way Messages */}
       {expanded && (
-        <div className="border-t border-[#EAD8C0] bg-[#FFF8EF]/40 px-5 py-5">
+        <div className="border-t border-[#EAD8C0] bg-[#FFF8EF] px-5 py-5 dark:border-[#3E2D24] dark:bg-[#1E1510]">
           <p className="text-xs text-[#6E5549]">{ORDER_STATUS_META[order.status].description}</p>
 
           {order.status !== 'cancelled' && (
@@ -151,14 +151,16 @@ const OrderDetailCard: React.FC<OrderDetailCardProps> = ({
                 return (
                   <li
                     key={st}
-                    className={`rounded-xl border p-2.5 text-xs ${
+                    className={`rounded-xl border p-2.5 text-xs transition ${
                       done
-                        ? 'border-[#A96535] bg-white text-[#38251D]'
-                        : 'border-[#EAD8C0]/70 bg-white/50 text-[#6E5549]/70'
+                        ? 'border-[#A96535] bg-white text-[#38251D] dark:border-[#E99A69] dark:bg-[#2E2018] dark:text-[#FFF8EF]'
+                        : 'border-[#EAD8C0] bg-white text-[#6E5549] opacity-75 dark:border-[#3E2D24] dark:bg-[#241914] dark:text-[#B59E90]'
                     }`}
                   >
                     <CheckCircle2
-                      className={`h-4 w-4 ${done ? 'text-[#A96535]' : 'text-[#EAD8C0]'}`}
+                      className={`h-4 w-4 ${
+                        done ? 'text-[#A96535] dark:text-[#E99A69]' : 'text-[#D6C1A6] dark:text-[#574236]'
+                      }`}
                     />
                     <span className="mt-1 block font-semibold leading-snug">
                       {ORDER_STATUS_META[st].label}
