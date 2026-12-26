@@ -43,10 +43,10 @@ export const ChristmasDecor: React.FC<ChristmasDecorProps> = ({ snowEnabled }) =
 
   return (
     <>
-      {/* TOP FAIRY LIGHTS STRING (Full width under header) */}
+      {/* TOP FAIRY LIGHTS STRING (Full width under header on tablet/desktop) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed top-[98px] right-0 left-0 z-30 overflow-hidden opacity-90 sm:top-[102px]"
+        className="pointer-events-none fixed top-[102px] right-0 left-0 z-30 hidden overflow-hidden opacity-90 sm:block"
       >
         <svg viewBox="0 0 1440 44" preserveAspectRatio="none" className="h-9 w-full">
           <path
@@ -295,11 +295,12 @@ export const ChristmasDecor: React.FC<ChristmasDecorProps> = ({ snowEnabled }) =
 };
 
 export const ChristmasRibbon: React.FC = () => (
-  <div className="keep-dark-cocoa border-b border-[#2E5D46]/40 bg-[#1D3E2E] px-4 py-1.5 text-center text-[11px] font-medium text-[#FFF8EF]">
-    <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
+  <div className="keep-dark-cocoa border-b border-[#2E5D46]/40 bg-[#1D3E2E] px-3 py-1.5 text-center text-[11px] font-medium text-[#FFF8EF]">
+    <div className="mx-auto flex max-w-7xl items-center justify-center gap-1.5">
       <Snowflake className="h-3.5 w-3.5 shrink-0 text-[#F5DDAA]" />
-      <span>
-        Giáng sinh an lành cùng <strong className="text-[#F5DDAA]">BẾP NHÀ</strong> — Ấm áp hương vị bánh nóng mùa đông.
+      <span className="truncate">
+        Giáng sinh an lành cùng <strong className="text-[#F5DDAA]">BẾP NHÀ</strong>
+        <span className="hidden sm:inline"> — Ấm áp hương vị bánh nóng mùa đông.</span>
       </span>
       <Sparkles className="hidden h-3.5 w-3.5 shrink-0 text-[#E99A69] sm:inline" />
     </div>

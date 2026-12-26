@@ -46,7 +46,7 @@ export const Navbar: React.FC<NavbarProps> = ({ snowEnabled, onToggleSnow }) => 
         </div>
       )}
 
-      <div className="relative mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6">
+      <div className="relative mx-auto flex h-15 max-w-7xl items-center justify-between gap-2 px-3 sm:h-18 sm:px-6">
         {/* Far Top-Left HD-STUDIO Ecosystem Badge (on wide screens) */}
         <a
           href="https://github.com/hduong1506"
@@ -120,11 +120,11 @@ export const Navbar: React.FC<NavbarProps> = ({ snowEnabled, onToggleSnow }) => 
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={onToggleSnow}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition sm:h-9 sm:w-9 ${
               snowEnabled
                 ? 'border-[#2E5D46]/50 bg-[#1D3E2E] text-[#F5DDAA]'
                 : 'border-[#EAD8C0] bg-white text-[#6E5549] hover:border-[#A96535]'
@@ -132,17 +132,17 @@ export const Navbar: React.FC<NavbarProps> = ({ snowEnabled, onToggleSnow }) => 
             aria-label={snowEnabled ? 'Tắt hiệu ứng tuyết rơi Giáng sinh' : 'Bật hiệu ứng tuyết rơi Giáng sinh'}
             title={snowEnabled ? 'Tắt tuyết rơi Noel' : 'Bật tuyết rơi Noel'}
           >
-            <Snowflake className="h-4 w-4" />
+            <Snowflake className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </button>
 
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#EAD8C0] bg-white text-[#38251D] transition hover:border-[#A96535] hover:text-[#A96535]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAD8C0] bg-white text-[#38251D] transition hover:border-[#A96535] hover:text-[#A96535] sm:h-9 sm:w-9"
             aria-label={theme === 'dark' ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối'}
             title={theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối'}
           >
-            {theme === 'dark' ? <Sun className="h-4 w-4 text-[#F5DDAA]" /> : <Moon className="h-4 w-4 text-[#A96535]" />}
+            {theme === 'dark' ? <Sun className="h-3.5 w-3.5 text-[#F5DDAA] sm:h-4 sm:w-4" /> : <Moon className="h-3.5 w-3.5 text-[#A96535] sm:h-4 sm:w-4" />}
           </button>
 
           {user ? (
@@ -183,10 +183,10 @@ export const Navbar: React.FC<NavbarProps> = ({ snowEnabled, onToggleSnow }) => 
           <button
             type="button"
             onClick={openCart}
-            className="relative inline-flex items-center gap-2 rounded-full bg-[#38251D] px-4 py-2 text-xs font-semibold text-[#FFF8EF] transition hover:bg-[#4D3429] active:scale-[0.98]"
+            className="relative inline-flex h-8 items-center gap-1.5 rounded-full bg-[#38251D] px-3 text-xs font-semibold text-[#FFF8EF] transition hover:bg-[#4D3429] active:scale-[0.98] sm:h-9 sm:gap-2 sm:px-4"
             aria-label={`Mở giỏ hàng (${itemCount} món)`}
           >
-            <ShoppingBag className="h-4 w-4 text-[#F5DDAA]" />
+            <ShoppingBag className="h-3.5 w-3.5 text-[#F5DDAA] sm:h-4 sm:w-4" />
             <span className="hidden sm:inline">Giỏ hàng</span>
             <AnimatePresence mode="popLayout">
               {itemCount > 0 && (
@@ -195,7 +195,7 @@ export const Navbar: React.FC<NavbarProps> = ({ snowEnabled, onToggleSnow }) => 
                   initial={{ scale: 0.6, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.6, opacity: 0 }}
-                  className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E99A69] px-1.5 text-[11px] font-bold text-[#38251D]"
+                  className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#E99A69] px-1 text-[10px] font-bold text-[#38251D] sm:h-5 sm:min-w-5 sm:px-1.5 sm:text-[11px]"
                 >
                   {itemCount}
                 </motion.span>
@@ -206,11 +206,11 @@ export const Navbar: React.FC<NavbarProps> = ({ snowEnabled, onToggleSnow }) => 
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#EAD8C0] bg-white text-[#38251D] md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#EAD8C0] bg-white text-[#38251D] md:hidden"
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>

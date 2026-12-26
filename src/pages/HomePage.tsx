@@ -52,19 +52,19 @@ export const HomePage: React.FC = () => {
               “{settings.slogan}” — Những mẻ bánh nóng hổi, đồ nướng thơm lừng và các loại quẩy giòn làm mới mỗi ngày, gửi trọn hương vị ấm áp như căn bếp quen.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3.5">
               <Link
                 to="/menu"
-                className="inline-flex items-center gap-2 rounded-full bg-[#38251D] px-6 py-3.5 text-sm font-semibold text-[#FFF8EF] transition hover:bg-[#A96535] active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#38251D] px-4 py-3 text-xs font-semibold text-[#FFF8EF] transition hover:bg-[#A96535] active:scale-[0.98] sm:gap-2 sm:px-6 sm:py-3.5 sm:text-sm"
               >
-                <span>Khám phá thực đơn</span>
-                <ArrowRight className="h-4 w-4" />
+                <span>Xem thực đơn</span>
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </Link>
               <Link
                 to="/checkout"
-                className="inline-flex items-center gap-2 rounded-full border border-[#38251D] bg-white px-6 py-3.5 text-sm font-semibold text-[#38251D] transition hover:bg-[#F5DDAA]/50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#38251D] bg-white px-4 py-3 text-xs font-semibold text-[#38251D] transition hover:bg-[#F5DDAA]/50 sm:gap-2 sm:px-6 sm:py-3.5 sm:text-sm"
               >
-                <ShoppingBag className="h-4 w-4 text-[#A96535]" />
+                <ShoppingBag className="h-3.5 w-3.5 text-[#A96535] sm:h-4 sm:w-4" />
                 <span>Đặt món ngay</span>
               </Link>
             </div>

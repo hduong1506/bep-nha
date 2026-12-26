@@ -135,7 +135,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 type="button"
                 disabled={!product.isAvailable}
                 onClick={handleAdd}
-                className={`inline-flex items-center justify-center gap-1 rounded-full border px-2 py-2 text-[11px] font-semibold transition active:scale-95 sm:px-3 sm:text-xs ${
+                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border px-1.5 py-2 text-[11px] font-semibold transition active:scale-95 sm:px-3 sm:text-xs ${
                   !product.isAvailable
                     ? 'cursor-not-allowed border-[#EAD8C0] bg-[#EAD8C0]/40 text-[#6E5549]'
                     : justAdded
@@ -151,7 +151,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 ) : (
                   <>
                     <Plus className="h-3.5 w-3.5 shrink-0" />
-                    <span>Giỏ hàng</span>
+                    <span className="sm:hidden">Giỏ</span>
+                    <span className="hidden sm:inline">Giỏ hàng</span>
                   </>
                 )}
               </button>
@@ -160,7 +161,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
                 type="button"
                 disabled={!product.isAvailable}
                 onClick={handleOrderNow}
-                className={`inline-flex items-center justify-center gap-1 rounded-full px-2 py-2 text-[11px] font-semibold transition active:scale-95 sm:px-3 sm:text-xs ${
+                className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full px-1.5 py-2 text-[11px] font-semibold transition active:scale-95 sm:px-3 sm:text-xs ${
                   !product.isAvailable
                     ? 'cursor-not-allowed bg-[#EAD8C0]/60 text-[#6E5549]'
                     : 'bg-[#38251D] text-[#FFF8EF] hover:bg-[#A96535]'

@@ -110,6 +110,15 @@ html.dark select {
   border-color: #463329 !important;
 }
 
+/* Prevent iOS Safari auto-zoom on form inputs (<16px) */
+@media (max-width: 640px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
 /* Safe area helpers for iOS PWA / Capacitor */
 .pt-safe {
   padding-top: env(safe-area-inset-top, 0px);
