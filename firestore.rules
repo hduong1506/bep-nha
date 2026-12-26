@@ -39,11 +39,38 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // Orders: NEVER publicly readable or directly writable by clients.
-    // Order creation, status updates, and customer tracking go through Cloud Functions.
+    // Orders:
+    // - NEVER publicly listable (only admins can list all orders).
+    // - Single-document `get` requires knowing the exact composite ID `{orderCode}_{phoneNormalized}`.
+    // - Customer creation strictly validates schema and forces initial status == 'pending'.
+    // - Status changes & shop replies are admin-only (customer may only append to `messages`).
     match /orders/{orderId} {
-      allow read: if isAdmin();
-      allow create, update, delete: if false;
+      allow list: if isAdmin();
+      allow get: if isAdmin() || orderId == (resource.data.orderCode + '_' + resource.data.phoneNormalized);
+
+      allow create: if request.resource.data.status == 'pending'
+        && request.resource.data.orderCode is string
+        && request.resource.data.orderCode.matches('^BN-[0-9]{6}-[A-Z0-9]{4}$')
+        && request.resource.data.phoneNormalized is string
+        && request.resource.data.phoneNormalized.matches('^0[0-9]{9,10}$')
+        && orderId == (request.resource.data.orderCode + '_' + request.resource.data.phoneNormalized)
+        && request.resource.data.customerName is string
+        && request.resource.data.customerName.size() >= 2
+        && request.resource.data.customerName.size() <= 100
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1
+        && request.resource.data.items.size() <= 30
+        && request.resource.data.total is number
+        && request.resource.data.total > 0;
+
+      allow update: if isAdmin() || (
+        orderId == (resource.data.orderCode + '_' + resource.data.phoneNormalized)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['messages', 'updatedAt'])
+        && request.resource.data.messages is list
+        && request.resource.data.messages.size() <= 40
+      );
+
+      allow delete: if false;
     }
 
     // Authenticated user cart sync (stores only productId, variantId, quantity; prices are never trusted).

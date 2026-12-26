@@ -136,21 +136,60 @@ export async function updateOrderStatusAdmin(
   status: OrderStatus,
   note?: string
 ): Promise<void> {
-  const { functions: fbFunctions } = requireFirebase();
-  const fn = httpsCallable<{ orderId: string; status: OrderStatus; note?: string }, { ok: boolean }>(
-    fbFunctions,
-    'updateOrderStatus'
-  );
-  await fn({ orderId, status, note });
+  const { db: firestore, functions: fbFunctions } = requireFirebase();
+  try {
+    const fn = httpsCallable<{ orderId: string; status: OrderStatus; note?: string }, { ok: boolean }>(
+      fbFunctions,
+      'updateOrderStatus'
+    );
+    await fn({ orderId, status, note });
+  } catch {
+    const orderRef = doc(firestore, 'orders', orderId);
+    const snap = await getDoc(orderRef);
+    if (!snap.exists()) throw new Error('Không tìm thấy đơn hàng.');
+    const existing = Array.isArray(snap.data().statusHistory) ? snap.data().statusHistory : [];
+    const nowIso = new Date().toISOString();
+    const entry: Record<string, string> = {
+      status,
+      updatedBy: auth?.currentUser?.email || auth?.currentUser?.uid || 'admin',
+      at: nowIso
+    };
+    if (note) entry.note = note;
+    await updateDoc(orderRef, {
+      status,
+      updatedAt: nowIso,
+      statusHistory: [...existing, entry]
+    });
+  }
 }
 
 export async function replyToOrderAdmin(orderId: string, text: string): Promise<void> {
-  const { functions: fbFunctions } = requireFirebase();
-  const fn = httpsCallable<{ orderId: string; text: string }, { ok: boolean }>(
-    fbFunctions,
-    'replyOrderAdmin'
-  );
-  await fn({ orderId, text });
+  const { db: firestore, functions: fbFunctions } = requireFirebase();
+  try {
+    const fn = httpsCallable<{ orderId: string; text: string }, { ok: boolean }>(
+      fbFunctions,
+      'replyOrderAdmin'
+    );
+    await fn({ orderId, text });
+  } catch {
+    const orderRef = doc(firestore, 'orders', orderId);
+    const snap = await getDoc(orderRef);
+    if (!snap.exists()) throw new Error('Không tìm thấy đơn hàng.');
+    const existing = Array.isArray(snap.data().messages) ? snap.data().messages : [];
+    const nowIso = new Date().toISOString();
+    const newMsg = {
+      id: `msg_${Date.now()}`,
+      sender: 'admin',
+      senderName: 'BẾP NHÀ',
+      text: text.trim().slice(0, 600),
+      at: nowIso
+    };
+    await updateDoc(orderRef, {
+      messages: [...existing, newMsg],
+      shopReply: text.trim().slice(0, 600),
+      updatedAt: nowIso
+    });
+  }
 }
 
 export async function saveShopSettingsAdmin(settings: ShopSettings): Promise<void> {
