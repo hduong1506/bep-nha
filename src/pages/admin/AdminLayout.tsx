@@ -150,27 +150,10 @@ export const AdminLayout: React.FC = () => {
       </aside>
 
       {/* Main Content */}
-      <div className="flex flex-1 flex-col min-w-0">
-        {/* Top bar (especially for mobile + pending order alert) */}
-        <header className="flex flex-col gap-2.5 border-b border-[#EAD8C0] bg-white px-4 py-3 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto md:hidden">
-            {ADMIN_NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold ${
-                    isActive ? 'bg-[#38251D] text-[#FFF8EF]' : 'bg-[#FFF8EF] text-[#38251D]'
-                  }`
-                }
-              >
-                {item.to === '/admin/settings' ? 'Cài đặt' : item.label}
-              </NavLink>
-            ))}
-          </div>
-
-          <div className="flex w-full items-center justify-between gap-2 md:ml-auto md:w-auto md:justify-end">
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Top bar (respects iPhone Dynamic Island / safe-area-inset-top) */}
+        <header className="sticky top-0 z-30 border-b border-[#EAD8C0] bg-white/95 backdrop-blur-md pt-safe">
+          <div className="flex items-center justify-between gap-2 px-4 py-3 sm:px-6">
             <Link
               to="/"
               className="inline-flex items-center gap-1.5 rounded-full border border-[#EAD8C0] bg-[#FFF8EF] px-3 py-1.5 text-xs font-semibold text-[#38251D] hover:border-[#A96535] md:hidden"
@@ -179,7 +162,7 @@ export const AdminLayout: React.FC = () => {
               <span>Xem cửa hàng</span>
             </Link>
 
-            <div className="flex items-center gap-2">
+            <div className="ml-auto flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setSoundEnabled((v) => !v)}
@@ -218,9 +201,40 @@ export const AdminLayout: React.FC = () => {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8">
+        <main className="flex-1 p-4 pb-24 sm:p-6 md:pb-8 lg:p-8">
           <Outlet context={{ orders, ordersError }} />
         </main>
+
+        {/* Fixed Mobile Bottom Navigation Bar for Admin (native iOS/Android feel) */}
+        <nav
+          aria-label="Điều hướng quản trị di động"
+          className="fixed right-0 bottom-0 left-0 z-40 border-t border-[#EAD8C0] bg-[#FFF8EF]/95 backdrop-blur-md pb-safe md:hidden"
+        >
+          <div className="mx-auto flex max-w-lg items-center justify-around px-1">
+            {ADMIN_NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `relative flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-semibold transition-colors ${
+                    isActive ? 'text-[#A96535]' : 'text-[#6E5549]'
+                  }`
+                }
+              >
+                <span className="relative">
+                  <item.icon className="h-5 w-5" />
+                  {item.to === '/admin/orders' && pendingCount > 0 && (
+                    <span className="absolute -top-1.5 -right-2.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#E99A69] px-1 text-[10px] font-bold text-[#38251D]">
+                      {pendingCount}
+                    </span>
+                  )}
+                </span>
+                <span>{item.to === '/admin/settings' ? 'Cài đặt' : item.label}</span>
+              </NavLink>
+            ))}
+          </div>
+        </nav>
       </div>
     </div>
   );
