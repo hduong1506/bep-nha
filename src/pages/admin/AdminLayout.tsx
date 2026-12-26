@@ -93,7 +93,7 @@ export const AdminLayout: React.FC = () => {
       {/* Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[#EAD8C0] bg-[#38251D] text-[#FFF8EF] md:flex">
         <div className="flex items-center gap-3 border-b border-[#FFF8EF]/10 px-5 py-5">
-          <img src="/brand/logo-mark.svg" alt="BẾP NHÀ" className="h-9 w-9 rounded-xl" />
+          <img src="/brand/logo-mark.png" alt="BẾP NHÀ" className="h-9 w-9 rounded-xl object-cover" />
           <div>
             <p className="font-display text-base font-bold text-[#FFF8EF]">BẾP NHÀ</p>
             <p className="text-[11px] text-[#F5DDAA]">Hệ thống Quản trị</p>

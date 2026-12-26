@@ -29,10 +29,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   return (
     <span className="inline-flex shrink-0 items-center gap-2 select-none sm:gap-2.5">
       <img
-        src="/brand/logo-mark.svg"
+        src="/brand/logo-mark.png"
         alt=""
         aria-hidden="true"
-        className={`${iconSize} shrink-0 rounded-xl shadow-xs`}
+        className={`${iconSize} shrink-0 rounded-xl object-cover shadow-xs`}
       />
       <span className="flex flex-col leading-none">
         <span

@@ -164,7 +164,7 @@ export const DownloadCenterPage: React.FC = () => {
             </div>
             <div className="flex justify-between">
               <dt className="text-[#6E5549]">Dung lượng</dt>
-              <dd className="font-semibold text-[#38251D]">10.8 KB</dd>
+              <dd className="font-semibold text-[#38251D]">38.1 KB</dd>
             </div>
             <div className="flex justify-between">
               <dt className="text-[#6E5549]">Yêu cầu</dt>

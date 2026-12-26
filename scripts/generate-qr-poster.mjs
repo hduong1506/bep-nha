@@ -57,7 +57,7 @@ async function run() {
     }
   });
 
-  const bepNhaMark = await sharp(path.join(root, 'public', 'brand', 'logo-mark.svg'))
+  const bepNhaMark = await sharp(path.join(root, 'public', 'brand', 'logo-mark.png'))
     .resize(110, 110)
     .png()
     .toBuffer();

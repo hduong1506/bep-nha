@@ -228,9 +228,9 @@ export const HomePage: React.FC = () => {
           </div>
           <div className="flex flex-col items-center justify-center rounded-2xl border border-[#FFF8EF]/15 bg-[#FFF8EF]/5 p-6 text-center lg:col-span-5">
             <img
-              src="/brand/logo-square.svg"
+              src="/brand/logo-avatar.jpg"
               alt="Biểu trưng BẾP NHÀ"
-              className="h-36 w-36 rounded-2xl shadow-lg"
+              className="h-44 w-44 rounded-2xl border border-[#F5DDAA]/30 object-cover shadow-lg"
             />
             <p className="mt-4 font-display text-lg text-[#F5DDAA]">{settings.fullName}</p>
             <p className="mt-1 text-xs text-[#FFF8EF]/70">
